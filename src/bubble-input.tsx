@@ -13,6 +13,7 @@ interface BubbleInputProps {
   value: string
   fillColour: string
   strokeColour: string
+  fontFamily?: string
 }
 
 const BubbleInput = ({
@@ -20,7 +21,8 @@ const BubbleInput = ({
   onSubmit,
   value,
   fillColour,
-  strokeColour
+  strokeColour,
+  fontFamily = 'Montserrat Variable'
 }: BubbleInputProps) => {
   const refEditable = useRef<HTMLDivElement>(null)
   const refContainer = useRef<HTMLDivElement>(null)
@@ -65,7 +67,7 @@ const BubbleInput = ({
           ref={refEditable}
           className="bubble-content"
           contentEditable
-          style={{ backgroundColor: fillColour, color: strokeColour }}
+          style={{ backgroundColor: fillColour, color: strokeColour, fontFamily }}
           spellCheck="false"
           onBlur={handleBlur}
           onKeyDown={handleKeyDown}

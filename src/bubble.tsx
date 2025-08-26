@@ -17,9 +17,10 @@ interface BubbleProps {
   children: React.ReactNode
   fillColour: string
   strokeColour: string
+  fontFamily?: string
 }
 
-const Bubble = ({ id, children, dy, fillColour, strokeColour }: BubbleProps) => {
+const Bubble = ({ id, children, dy, fillColour, strokeColour, fontFamily = 'Montserrat Variable' }: BubbleProps) => {
   const [isPresent, safeToRemove] = usePresence()
 
   const animations = {
@@ -38,7 +39,7 @@ const Bubble = ({ id, children, dy, fillColour, strokeColour }: BubbleProps) => 
   return (
     <motion.div key={id} className="bubble" {...animations}>
       <div style={{ position: 'static' }}>
-        <div className="bubble-content" style={{backgroundColor: fillColour, color: strokeColour}}>{children}</div>
+        <div className="bubble-content" style={{backgroundColor: fillColour, color: strokeColour, fontFamily}}>{children}</div>
       </div>
     </motion.div>
   )
